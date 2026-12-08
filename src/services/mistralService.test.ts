@@ -86,7 +86,7 @@ describe('sendChatMessage', () => {
       ok: true,
       body: new ReadableStream<Uint8Array>({
         start(controller) {
-          controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"streamed"}}]}\\n\\ndata: [DONE]\\n\\n'));
+          controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"streamed"}}]}\n\ndata: [DONE]\n\n'));
           controller.close();
         },
       }),
@@ -105,7 +105,7 @@ describe('sendChatMessage', () => {
       ok: true,
       body: new ReadableStream<Uint8Array>({
         start(controller) {
-          controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Hel"}}]}\\n\\ndata: {"choices":[{"delta":{"content":"lo"}}]}\\n\\ndata: [DONE]\\n\\n'));
+          controller.enqueue(new TextEncoder().encode('data: {"choices":[{"delta":{"content":"Hel"}}]}\n\ndata: {"choices":[{"delta":{"content":"lo"}}]}\n\ndata: [DONE]\n\n'));
           controller.close();
         },
       }),
